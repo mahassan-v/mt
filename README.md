@@ -21,15 +21,13 @@ replace it.
 
 ## Deploying to GitHub Pages
 
-1. Create a new **public** repository on GitHub under `mahassan-v` (e.g. `mahmoud-taha-portfolio`).
+1. Create a new **public** repository named `mt` on GitHub under `mahassan-v`.
 2. From this folder:
    ```bash
-   git remote add origin https://github.com/mahassan-v/mahmoud-taha-portfolio.git
-   git branch -M main
    git push -u origin main
    ```
 3. On GitHub: **Settings → Pages → Source → Deploy from a branch → `main` / `/(root)`**.
-4. Your site goes live at `https://mahassan-v.github.io/mahmoud-taha-portfolio/`.
+4. Your site goes live at `https://mahassan-v.github.io/mt/`.
 
 To use a custom domain, add a `CNAME` file with the domain name and configure your
 DNS provider per GitHub's custom domain docs.

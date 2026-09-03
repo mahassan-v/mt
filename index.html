@@ -1,4 +1,5 @@
 <title>Mahmoud Taha</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -112,6 +113,28 @@
   .nav-links{ display:none; }
   @media (min-width: 860px){ .nav-links{ display:flex; } }
 
+  .nav-burger{
+    display: grid; place-items: center; width: 38px; height: 38px;
+    border-radius: 50%; border: 1px solid var(--border); background: transparent;
+    color: var(--text); cursor: pointer;
+  }
+  .nav-burger:hover{ border-color: var(--accent); color: var(--accent); }
+  @media (min-width: 860px){ .nav-burger{ display: none; } }
+  .nav-burger .icon-close{ display: none; }
+  .nav-burger[aria-expanded="true"] .icon-open{ display: none; }
+  .nav-burger[aria-expanded="true"] .icon-close{ display: block; }
+
+  @media (max-width: 859px){
+    .nav-links.open{
+      display: flex; flex-direction: column; gap: 4px;
+      position: absolute; left: 0; right: 0; top: 100%;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 8px 32px 20px;
+    }
+    .nav-links.open a{ display: block; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .nav-links.open li:last-child a{ border-bottom: none; }
+  }
+
   /* ---------- Hero ---------- */
   .hero{ padding: 88px 0 100px; position: relative; overflow: hidden; }
   .hero::before{
@@ -140,10 +163,15 @@
   .cta-row{ display:flex; gap: 14px; flex-wrap: wrap; margin-bottom: 44px; }
   .stat-row{
     display:flex; border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
-    width: fit-content;
+    width: fit-content; max-width: 100%;
   }
   .stat{ padding: 18px 28px; text-align:center; border-right: 1px solid var(--border); }
   .stat:last-child{ border-right:none; }
+  @media (max-width: 480px){
+    .stat-row{ flex-direction: column; width: 100%; }
+    .stat{ border-right: none; border-bottom: 1px solid var(--border); text-align: left; }
+    .stat:last-child{ border-bottom: none; }
+  }
   .stat b{
     display:block; font-family: var(--font-display); font-size: 1.5rem; color: var(--accent);
     font-variant-numeric: tabular-nums;
@@ -273,7 +301,7 @@
 <header class="nav">
   <div class="nav-row">
     <div class="logo">MT<span>.</span></div>
-    <ul class="nav-links">
+    <ul class="nav-links" id="navLinks">
       <li><a href="#top" class="active">Home</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#about">About me</a></li>
@@ -286,6 +314,10 @@
         <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
       </button>
       <a class="btn btn-solid nav-cta" href="#contact">Hire Me</a>
+      <button class="nav-burger" id="navBurger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg class="icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
     </div>
   </div>
 </header>
@@ -528,6 +560,22 @@
 </footer>
 
 <script>
+  (function(){
+    var burger = document.getElementById('navBurger');
+    var navLinks = document.getElementById('navLinks');
+    function closeMenu(){
+      navLinks.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    }
+    burger.addEventListener('click', function(){
+      var isOpen = navLinks.classList.toggle('open');
+      burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+    navLinks.addEventListener('click', function(e){
+      if (e.target.tagName === 'A'){ closeMenu(); }
+    });
+  })();
+
   (function(){
     var root = document.documentElement;
     var toggle = document.getElementById('themeToggle');
